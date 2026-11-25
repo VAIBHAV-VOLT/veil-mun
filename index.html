@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEIL MUN — Beneath the Veil, Beyond the Divide</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#060506',
+            velvet: {
+              950: '#0D0608',
+              900: '#16090C',
+              800: '#270A10',
+              700: '#4A0B13',
+              600: '#6B111A',
+              500: '#8A1824',
+            },
+            gold: {
+              200: '#F2DFAF',
+              300: '#E2C382',
+              400: '#C8A25A',
+              500: '#A68240',
+              600: '#7D5E29',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="stardust-bg min-h-screen overflow-x-hidden antialiased selection:bg-velvet-600 selection:text-gold-200">
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="fixed bottom-4 left-4 right-4 z-50 hidden rounded-xl border border-gold-400/50 bg-velvet-900/95 px-4 py-3 text-sm text-gold-200 shadow-2xl backdrop-blur-md sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-sm">
+    <div class="flex items-start gap-3">
+      <span class="mt-0.5 text-gold-400">✦</span>
+      <div>
+        <p id="toastTitle" class="font-display text-xs uppercase tracking-widest text-gold-300"></p>
+        <p id="toastMsg" class="mt-0.5 text-xs text-stone-300"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-page Header (Hidden on Cover & Menu pages) -->
+  <header id="subpageHeader"
+    class="sticky top-0 z-40 hidden border-b border-gold-400/20 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:px-6 sm:py-3.5">
+      <button type="button" data-route="menu"
+        class="nav-route-btn inline-flex items-center gap-2 rounded-lg border border-gold-400/35 bg-velvet-900/70 px-3.5 py-1.5 text-xs font-medium uppercase tracking-widest text-gold-300 transition hover:border-gold-300 hover:bg-velvet-800">
+        ← Menu
+      </button>
+
+      <button type="button" data-route="cover" class="nav-route-btn flex items-center gap-2">
+        <span class="font-display text-base font-bold tracking-[0.2em] gold-gradient-text sm:text-lg">VEIL MUN</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="openSecretariatBtn" type="button"
+          class="hidden rounded-lg border border-gold-400/35 px-3 py-1.5 text-xs font-medium tracking-wider text-gold-300 transition hover:border-gold-300 hover:bg-velvet-800/70 sm:inline-flex">
+          Secretariat
+        </button>
+        <button type="button" data-route="register"
+          class="nav-route-btn gold-btn rounded-lg px-4 py-1.5 text-xs font-semibold uppercase tracking-wider">
+          Register
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE 1: COVER (Only Main Picture + One Royal Button) -->
+  <section id="page-cover" class="page-view flex min-h-screen flex-col items-center justify-center px-4 py-10">
+    <div class="mx-auto flex max-w-lg flex-col items-center text-center">
+      <div
+        class="overflow-hidden rounded-2xl border border-gold-400/45 bg-obsidian p-2 shadow-[0_0_80px_rgba(107,17,26,0.55)]">
+        <img src="assets/cover-veil-mun.jpg"
+          alt="VEIL MUN crimson velvet draped archway with antique gold embroidery and lettering"
+          class="h-auto max-h-[64vh] max-w-full rounded-xl object-contain" />
+      </div>
+
+      <button id="enterCourtBtn" type="button" data-route="menu"
+        class="nav-route-btn royal-btn mt-7 inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 font-display text-xs font-semibold uppercase tracking-[0.18em] sm:mt-8 sm:gap-3 sm:px-9 sm:py-4 sm:text-sm sm:tracking-[0.24em]">
+        <span>✦</span>
+        <span>Enter the Court</span>
+        <span>→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: ROYAL MENU (Center-aligned Text & Multiple Buttons for Different Pages) -->
+  <section id="page-menu" class="page-view hidden min-h-screen flex-col items-center justify-center px-4 py-14"
+    style="background-image: url('assets/menu-bg.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; position: relative;">
+    <!-- <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(6,5,6,0.62) 0%, rgba(13,6,8,0.72) 60%, rgba(6,5,6,0.85) 100%); pointer-events: none;"></div> -->
+    <div class="mx-auto w-full max-w-2xl text-center">
+      <svg class="mx-auto h-10 w-10 text-gold-400" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <path d="M18 3C13.5 8 7 10.5 7 19.5V31H29V19.5C29 10.5 22.5 8 18 3Z" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="18" cy="19" r="2.2" fill="currentColor" />
+      </svg>
+      <p class="mt-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-400">Stree Edition
+        </p>
+      <h1 class="mt-2 font-display text-3xl font-bold tracking-[0.14em] gold-gradient-text sm:text-5xl">
+        VEIL MUN
+      </h1>
+      <p class="mt-3 font-serif text-xl italic text-stone-300">
+        The Royal Summons.
+      </p>
+
+      <div class="mt-9 grid gap-3.5 sm:grid-cols-2">
+        <button type="button" data-route="story" class="nav-route-btn menu-tile-btn rounded-2xl px-6 py-5 text-center">
+          <span class="block font-display text-sm font-semibold uppercase tracking-[0.16em] text-gold-300">Our Story
+            &amp; Pillars</span>
+          <span class="mt-1 block text-xs text-stone-400">Philosophy, vision &amp; six core tenets</span>
+        </button>
+
+        <button type="button" data-route="coming-soon"
+          class="nav-route-btn menu-tile-btn rounded-2xl px-6 py-5 text-center">
+          <span class="block font-display text-sm font-semibold uppercase tracking-[0.16em] text-gold-300">Committees
+            &amp; Agendas</span>
+          <span class="mt-1 block text-xs text-stone-400">Six chambers from UNSC to Crisis</span>
+        </button>
+
+        <button type="button" data-route="coming-soon"
+          class="nav-route-btn menu-tile-btn rounded-2xl px-6 py-5 text-center">
+          <span class="block font-display text-sm font-semibold uppercase tracking-[0.16em] text-gold-300">Mehfil</span>
+          <span class="mt-1 block text-xs text-stone-400">Night II courtyard showcase &amp; schedule</span>
+        </button>
+
+        <button type="button" data-route="coming-soon" class="nav-route-btn menu-tile-btn rounded-2xl px-6 py-5 text-center">
+          <span class="block font-display text-sm font-semibold uppercase tracking-[0.16em] text-gold-300">Fees,
+            Estimator &amp; Matrix</span>
+          <span class="mt-1 block text-xs text-stone-400">Early bird tiers &amp; delegate answers</span>
+        </button>
+
+        <button type="button" data-route="coming-soon"
+          class="nav-route-btn menu-tile-btn rounded-2xl px-6 py-5 text-center">
+          <span class="block font-display text-sm font-semibold uppercase tracking-[0.16em] text-gold-300">Delegate
+            &amp; EB Registration</span>
+          <span class="mt-1 block text-xs text-stone-400">Submit your portfolio application</span>
+        </button>
+
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCo8pnPny8C9TQUrERaDVJ4Ihlml8rth47JM_2pj9NDE21ow/viewform?usp=pp_url" target="_blank" rel="noopener noreferrer" class="menu-tile-btn rounded-2xl px-6 py-5 text-center">
+          <span class="block font-display text-sm font-semibold uppercase tracking-[0.16em] text-gold-300">Secretariat
+            Registration</span>
+          <span class="mt-1 block text-xs text-stone-400">Submit Your Application</span>
+        </a>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-4">
+        <button id="menuSecretariatBtn" type="button"
+          class="crimson-btn rounded-full px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em]">
+          Secretariat Portal
+        </button>
+        <button type="button" data-route="cover"
+          class="nav-route-btn text-xs uppercase tracking-[0.18em] text-stone-400 transition hover:text-gold-300">
+          ← Return to Cover
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: OUR STORY & PILLARS -->
+  <section id="page-story" class="page-view hidden py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">Our Philosophy</p>
+        <h2 class="mt-2 font-display text-3xl font-bold tracking-wide text-stone-100 sm:text-4xl">
+          Every Thread Carries a <span class="gold-gradient-text">Voice</span>
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-stone-300 sm:text-base">
+          VEIL MUN moves Model United Nations beyond rigid templates. Behind every diplomatic communiqué lies human
+          storytelling, cultural nuance, and strategic resolve.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="velvet-card rounded-2xl p-6">
+          <span class="font-display text-2xl font-bold text-gold-400">01</span>
+          <h3 class="mt-2 font-display text-lg font-semibold text-stone-100">Sharp Diplomacy</h3>
+          <p class="mt-2 text-xs leading-relaxed text-stone-400">Substantive, research-backed agendas crafted to reward
+            coalition building and nuanced policy drafting.</p>
+        </div>
+        <div class="velvet-card rounded-2xl p-6">
+          <span class="font-display text-2xl font-bold text-gold-400">02</span>
+          <h3 class="mt-2 font-display text-lg font-semibold text-stone-100">Living Crisis</h3>
+          <p class="mt-2 text-xs leading-relaxed text-stone-400">Dynamic directives and covert portfolio arcs that test
+            composure when intelligence shifts mid-session.</p>
+        </div>
+        <div class="velvet-card rounded-2xl p-6">
+          <span class="font-display text-2xl font-bold text-gold-400">03</span>
+          <h3 class="mt-2 font-display text-lg font-semibold text-stone-100">Cultural Craft</h3>
+          <p class="mt-2 text-xs leading-relaxed text-stone-400">Heritage-inspired aesthetics, live classical music, and
+            spaces designed for genuine conversation.</p>
+        </div>
+        <div class="velvet-card rounded-2xl p-6">
+          <span class="font-display text-2xl font-bold text-gold-400">04</span>
+          <h3 class="mt-2 font-display text-lg font-semibold text-stone-100">Transparent Merit</h3>
+          <p class="mt-2 text-xs leading-relaxed text-stone-400">Clear marking rubrics, seasoned Executive Boards, and
+            constructive post-committee feedback.</p>
+        </div>
+        <div class="velvet-card rounded-2xl p-6">
+          <span class="font-display text-2xl font-bold text-gold-400">05</span>
+          <h3 class="mt-2 font-display text-lg font-semibold text-stone-100">First-Timer Friendly</h3>
+          <p class="mt-2 text-xs leading-relaxed text-stone-400">Pre-conference workshops and dedicated study guides so
+            emerging delegates step up with confidence.</p>
+        </div>
+        <div class="velvet-card rounded-2xl p-6">
+          <span class="font-display text-2xl font-bold text-gold-400">06</span>
+          <h3 class="mt-2 font-display text-lg font-semibold text-stone-100">Lasting Community</h3>
+          <p class="mt-2 text-xs leading-relaxed text-stone-400">Connecting student delegates, writers, and organizers
+            across schools and universities nationwide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: COMMITTEES & AGENDAS -->
+  <section id="page-committees" class="page-view hidden py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">The Chambers</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-wide text-stone-100 sm:text-4xl">
+            Committees &amp; <span class="gold-gradient-text">Agendas</span>
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="committeeFilters">
+          <button type="button" data-filter="all"
+            class="filter-btn rounded-lg border border-gold-400 bg-gold-400/20 px-3.5 py-1.5 text-xs font-medium text-gold-200">All
+            (6)</button>
+          <button type="button" data-filter="un"
+            class="filter-btn rounded-lg border border-gold-400/25 bg-velvet-900/60 px-3.5 py-1.5 text-xs font-medium text-stone-300 hover:border-gold-400/60">UN
+            Bodies</button>
+          <button type="button" data-filter="indian"
+            class="filter-btn rounded-lg border border-gold-400/25 bg-velvet-900/60 px-3.5 py-1.5 text-xs font-medium text-stone-300 hover:border-gold-400/60">Indian
+            &amp; Crisis</button>
+          <button type="button" data-filter="press"
+            class="filter-btn rounded-lg border border-gold-400/25 bg-velvet-900/60 px-3.5 py-1.5 text-xs font-medium text-stone-300 hover:border-gold-400/60">Creative
+            &amp; Press</button>
+        </div>
+      </div>
+
+      <div id="committeeGrid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: SOCIALS -->
+  <section id="page-socials" class="page-view hidden py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="velvet-card overflow-hidden rounded-2xl lg:grid lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <img src="assets/socials-courtyard.jpg"
+            alt="Candlelit heritage courtyard with carved arches and crimson velvet drapes"
+            class="h-full w-full object-cover" />
+        </div>
+        <div class="flex flex-col justify-center p-7 sm:p-10 lg:col-span-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">Socials · Night II</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-wide gold-gradient-text sm:text-4xl">
+            SHAB-E-GHAZAL
+          </h2>
+          <p class="mt-2 font-serif text-lg italic text-gold-200/90">
+            A candlelit mehfil beyond the committee rooms.
+          </p>
+          <p class="mt-4 text-sm leading-relaxed text-stone-300">
+            When the gavel rests, the courtyard awakens. Experience an intimate 90-minute live classical ghazal and Sufi
+            ensemble beneath carved stone arches, paired with artisanal dastarkhwan refreshments and delegate
+            networking.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-2.5 text-xs text-gold-200">
+            <span class="rounded-md border border-gold-400/30 bg-velvet-800/60 px-3 py-1.5">Live Classical
+              Ensemble</span>
+            <span class="rounded-md border border-gold-400/30 bg-velvet-800/60 px-3 py-1.5">90-Min Evening
+              Showcase</span>
+            <span class="rounded-md border border-gold-400/30 bg-velvet-800/60 px-3 py-1.5">Included for
+              Delegates</span>
+          </div>
+          <div class="mt-7">
+            <button id="openSocialModalBtn" type="button"
+              class="crimson-btn rounded-xl px-5 py-2.5 text-xs font-semibold uppercase tracking-widest">
+              View Evening Itinerary
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 6: FEES & FAQS -->
+  <section id="page-fees" class="page-view hidden py-14 sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">Delegate Investment</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-wide text-stone-100">
+            Early Bird <span class="gold-gradient-text">Rates</span>
+          </h2>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-3">
+            <div class="velvet-card rounded-xl p-4">
+              <p class="text-[11px] uppercase tracking-wider text-gold-400">Individual</p>
+              <p class="mt-1 font-display text-2xl font-bold text-stone-100">₹2,000</p>
+              <p class="mt-1 text-[11px] text-stone-400">Per delegate · Full pass</p>
+            </div>
+            <div class="velvet-card rounded-xl p-4">
+              <p class="text-[11px] uppercase tracking-wider text-gold-400">Double Del.</p>
+              <p class="mt-1 font-display text-2xl font-bold text-stone-100">₹3,800</p>
+              <p class="mt-1 text-[11px] text-stone-400">Total for two delegates</p>
+            </div>
+            <div class="velvet-card rounded-xl p-4">
+              <p class="text-[11px] uppercase tracking-wider text-gold-400">School Tier</p>
+              <p class="mt-1 font-display text-2xl font-bold text-stone-100">₹1,750</p>
+              <p class="mt-1 text-[11px] text-stone-400">Per delegate (8+ team)</p>
+            </div>
+          </div>
+
+          <div class="velvet-card mt-6 rounded-2xl p-6">
+            <h3 class="font-display text-base font-semibold tracking-wide text-gold-300">Delegation Fee Estimator</h3>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="calcTier" class="block text-xs text-stone-400">Delegation Type</label>
+                <select id="calcTier"
+                  class="mt-1.5 w-full rounded-lg border border-gold-400/30 bg-obsidian px-3 py-2 text-xs text-stone-200 focus:border-gold-400 focus:outline-none">
+                  <option value="single">Individual Delegation (₹2,000)</option>
+                  <option value="double">Double Delegation (₹3,800 / pair)</option>
+                  <option value="school">School Delegation (₹1,750 / del.)</option>
+                </select>
+              </div>
+              <div>
+                <label for="calcCount" class="block text-xs text-stone-400">Number of Units / Pairs</label>
+                <input id="calcCount" type="number" min="1" max="30" value="1"
+                  class="mt-1.5 w-full rounded-lg border border-gold-400/30 bg-obsidian px-3 py-2 text-xs text-stone-200 focus:border-gold-400 focus:outline-none" />
+              </div>
+            </div>
+            <label class="mt-4 flex cursor-pointer items-center gap-2.5 text-xs text-stone-300">
+              <input id="calcSocialGuest" type="checkbox" class="h-4 w-4 accent-amber-500" />
+              <span>Add extra Shab-e-Ghazal guest pass (+₹600 per pass)</span>
+            </label>
+            <div class="mt-5 flex items-center justify-between border-t border-gold-400/20 pt-4">
+              <span class="text-xs uppercase tracking-widest text-stone-400">Estimated Total</span>
+              <span id="calcTotal" class="font-display text-2xl font-bold gold-gradient-text">₹2,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">Clarity Before the Gavel</p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-wide text-stone-100">
+            Frequently Asked <span class="gold-gradient-text">Questions</span>
+          </h2>
+          <div id="faqList" class="mt-6 space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 7: REGISTER -->
+  <section id="page-register" class="page-view hidden py-14 sm:py-20">
+    <div class="mx-auto max-w-xl px-4 sm:px-6">
+      <div class="velvet-card rounded-2xl p-6 sm:p-8">
+        <p class="text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400">VEIL MUN 2027</p>
+        <h2 class="mt-1 text-center font-display text-3xl font-bold text-stone-100">Delegate &amp; EB Portal</h2>
+
+        <div class="mt-5 flex gap-2 rounded-xl border border-gold-400/25 bg-obsidian p-1">
+          <button type="button" id="tabDelegate"
+            class="flex-1 rounded-lg bg-gold-400/20 py-2 text-xs font-semibold text-gold-200">Delegate</button>
+          <button type="button" id="tabEb" class="flex-1 rounded-lg py-2 text-xs font-semibold text-stone-400">EB /
+            Press</button>
+        </div>
+
+        <form id="registrationForm" class="mt-5 space-y-4">
+          <input type="hidden" id="regRole" value="Delegate" />
+          <div>
+            <label for="regName" class="block text-xs text-stone-300">Full Name</label>
+            <input id="regName" type="text" required placeholder="Aarav Mehta"
+              class="mt-1 w-full rounded-lg border border-gold-400/30 bg-obsidian px-3.5 py-2.5 text-sm text-stone-100 focus:border-gold-400 focus:outline-none" />
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="regEmail" class="block text-xs text-stone-300">Email Address</label>
+              <input id="regEmail" type="email" required placeholder="aarav@example.com"
+                class="mt-1 w-full rounded-lg border border-gold-400/30 bg-obsidian px-3.5 py-2.5 text-sm text-stone-100 focus:border-gold-400 focus:outline-none" />
+            </div>
+            <div>
+              <label for="regInstitution" class="block text-xs text-stone-300">School / University</label>
+              <input id="regInstitution" type="text" required placeholder="St. Xavier's, Delhi"
+                class="mt-1 w-full rounded-lg border border-gold-400/30 bg-obsidian px-3.5 py-2.5 text-sm text-stone-100 focus:border-gold-400 focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label for="regCommittee" class="block text-xs text-stone-300">First Committee Preference</label>
+            <select id="regCommittee"
+              class="mt-1 w-full rounded-lg border border-gold-400/30 bg-obsidian px-3.5 py-2.5 text-sm text-stone-100 focus:border-gold-400 focus:outline-none"></select>
+          </div>
+          <button type="submit" class="gold-btn w-full rounded-xl py-3 text-xs font-semibold uppercase tracking-widest">
+            Submit Application
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 8: APPLICATION STATUS -->
+  <section id="page-status" class="page-view hidden py-14 sm:py-20">
+    <div class="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">Live Tracker</p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-wide text-stone-100">
+        Check Application <span class="gold-gradient-text">Status</span>
+      </h2>
+      <p class="mt-2 text-xs text-stone-400 sm:text-sm">
+        Enter your Application ID (try sample IDs <code class="text-gold-300">VM-2027-1042</code> or <code
+          class="text-gold-300">VM-2027-1089</code>, or submit a new registration).
+      </p>
+
+      <form id="statusForm" class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <input id="statusInput" type="text" placeholder="e.g. VM-2027-1042"
+          class="flex-1 rounded-xl border border-gold-400/35 bg-velvet-900/70 px-4 py-3 text-sm text-stone-100 placeholder-stone-500 focus:border-gold-400 focus:outline-none" />
+        <button type="submit" class="gold-btn rounded-xl px-6 py-3 text-xs font-semibold uppercase tracking-widest">
+          Check Status
+        </button>
+      </form>
+
+      <div id="statusResult" class="velvet-card mt-6 hidden rounded-2xl p-6 text-left"></div>
+    </div>
+  </section>
+
+  <!-- PAGE: COMING SOON -->
+  <section id="page-coming-soon" class="page-view hidden min-h-screen flex-col items-center justify-center px-4 py-20 text-center">
+    <div class="mx-auto max-w-lg">
+      <svg class="mx-auto h-12 w-12 text-gold-400 opacity-80" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <path d="M18 10v8l5 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <p class="mt-5 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold-400">The Court is Preparing</p>
+      <h2 class="mt-3 font-display text-4xl font-bold tracking-wide gold-gradient-text sm:text-5xl">Coming Soon</h2>
+      <p class="mt-4 font-serif text-lg italic text-stone-400">This chamber is being unveiled. <br class="hidden sm:block"/>Check back closer to January 2027.</p>
+      <div class="mt-2 h-px w-24 mx-auto bg-gradient-to-r from-transparent via-gold-500/60 to-transparent"></div>
+      <button type="button" data-route="menu"
+        class="nav-route-btn royal-btn mt-10 inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 font-display text-xs font-semibold uppercase tracking-[0.2em]">
+        ← Return to Menu
+      </button>
+    </div>
+  </section>
+
+  <!-- Committee Detail Modal -->
+  <div id="committeeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="velvet-card relative w-full max-w-lg rounded-2xl p-6 sm:p-8">
+      <button id="closeCommitteeModal" type="button"
+        class="absolute right-4 top-4 rounded-lg p-1.5 text-stone-400 hover:bg-velvet-800 hover:text-gold-300">✕</button>
+      <p id="modalCommitteeTag" class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400"></p>
+      <h3 id="modalCommitteeName" class="mt-1 font-display text-2xl font-bold text-stone-100"></h3>
+      <p id="modalCommitteeAgenda" class="mt-3 text-sm leading-relaxed text-stone-300"></p>
+      <div class="mt-5 grid grid-cols-1 gap-3 text-xs sm:grid-cols-2">
+        <div class="rounded-lg border border-gold-400/20 bg-obsidian/70 p-3">
+          <span class="text-stone-400">Delegation Format</span>
+          <p id="modalCommitteeFormat" class="mt-1 font-medium text-gold-200"></p>
+        </div>
+        <div class="rounded-lg border border-gold-400/20 bg-obsidian/70 p-3">
+          <span class="text-stone-400">Difficulty Tier</span>
+          <p id="modalCommitteeLevel" class="mt-1 font-medium text-gold-200"></p>
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="modalRegisterCommitteeBtn" type="button"
+          class="gold-btn rounded-xl px-5 py-2.5 text-xs font-semibold uppercase tracking-widest">
+          Register for This Committee
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Socials Itinerary Modal -->
+  <div id="socialModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="velvet-card relative w-full max-w-md rounded-2xl p-6 sm:p-8">
+      <button id="closeSocialModal" type="button"
+        class="absolute right-4 top-4 rounded-lg p-1.5 text-stone-400 hover:bg-velvet-800 hover:text-gold-300">✕</button>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400">Night II · Courtyard</p>
+      <h3 class="mt-1 font-display text-2xl font-bold gold-gradient-text">Shab-e-Ghazal Schedule</h3>
+      <ul class="mt-4 space-y-3 text-xs text-stone-300">
+        <li class="flex justify-between gap-4 border-b border-gold-400/15 pb-2"><span>18:30</span><span>Courtyard
+            Lantern Lighting &amp; Welcome</span></li>
+        <li class="flex justify-between gap-4 border-b border-gold-400/15 pb-2"><span>19:00</span><span>Live Classical
+            Ghazal &amp; Qawwali Set</span></li>
+        <li class="flex justify-between gap-4 border-b border-gold-400/15 pb-2"><span>20:30</span><span>Artisanal
+            Dastarkhwan &amp; Delegate Mixer</span></li>
+        <li class="flex justify-between"><span>21:30</span><span>Closing Acoustic Ensemble</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Secretariat Login Modal -->
+  <div id="secretariatModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="velvet-card relative w-full max-w-md rounded-2xl p-6 sm:p-8">
+      <button id="closeSecretariatModal" type="button"
+        class="absolute right-4 top-4 rounded-lg p-1.5 text-stone-400 hover:bg-velvet-800 hover:text-gold-300">✕</button>
+      <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-400">Authorized Access</p>
+      <h3 class="mt-1 font-display text-2xl font-bold text-stone-100">Secretariat Portal</h3>
+
+      <form id="secretariatForm" class="mt-4 space-y-3.5">
+        <p class="text-xs text-stone-400">Demo credentials: <code class="text-gold-300">secretariat@veilmun.org</code> /
+          <code class="text-gold-300">veil2027</code>
+        </p>
+        <input id="secEmail" type="email" required placeholder="Secretariat Email"
+          class="w-full rounded-lg border border-gold-400/30 bg-obsidian px-3.5 py-2.5 text-sm text-stone-100 focus:border-gold-400 focus:outline-none" />
+        <input id="secPass" type="password" required placeholder="Passkey"
+          class="w-full rounded-lg border border-gold-400/30 bg-obsidian px-3.5 py-2.5 text-sm text-stone-100 focus:border-gold-400 focus:outline-none" />
+        <button type="submit"
+          class="gold-btn w-full rounded-xl py-2.5 text-xs font-semibold uppercase tracking-widest">Sign In</button>
+      </form>
+
+      <div id="secretariatDashboard" class="mt-4 hidden space-y-3">
+        <div class="rounded-xl border border-gold-400/30 bg-obsidian/80 p-4">
+          <p class="text-xs uppercase tracking-wider text-gold-400">Live Registry Snapshot</p>
+          <p id="secCountText" class="mt-1 font-display text-2xl font-bold text-stone-100"></p>
+        </div>
+        <div id="secRecentList" class="max-h-44 space-y-2 overflow-y-auto text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+
+</html>
