@@ -1,4 +1,4 @@
-const PAGES = ['cover', 'menu', 'story', 'committees', 'socials', 'fees', 'register', 'status', 'coming-soon'];
+const PAGES = ['cover', 'menu', 'story', 'pillars', 'committees', 'socials', 'fees', 'register', 'status', 'coming-soon'];
 
 const COMMITTEES = [
   { id: 'UNSC', category: 'un', tag: 'UN Body · Security', name: 'United Nations Security Council', agenda: 'Addressing covert maritime chokepoints, autonomous naval warfare, and regional deterrence frameworks.', format: 'Single / Double', level: 'Advanced' },
